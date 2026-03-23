@@ -39,6 +39,7 @@
 
   <ItemGroup>
     <!-- Global usings for test files -->
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
     <Using Include="Xunit" />
   </ItemGroup>
 
