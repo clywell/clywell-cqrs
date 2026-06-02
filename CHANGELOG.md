@@ -7,11 +7,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.2] - 2026-06-02
+
+### Changed
+
+#### Dependency Updates
+
+- Bumped `Microsoft.Extensions.DependencyInjection` from `10.0.3` to `10.0.8`
+- Bumped `Microsoft.Extensions.DependencyInjection.Abstractions` from `10.0.3` to `10.0.8`
+- Bumped `Microsoft.Extensions.Logging` from `10.0.3` to `10.0.8`
+- Bumped `Microsoft.Extensions.Logging.Abstractions` from `10.0.3` to `10.0.8`
+- Bumped `Microsoft.AspNetCore.OpenApi` from `10.0.3` to `10.0.8`
+- Bumped `Scalar.AspNetCore` from `2.13.1` to `2.14.14`
+- Bumped `Microsoft.CodeAnalysis.CSharp` from `5.0.0` to `5.3.0`
+- Bumped `Microsoft.CodeAnalysis.Analyzers` from `3.11.0` to `5.3.0`
+- Bumped `Microsoft.SourceLink.GitHub` from `10.0.103` to `10.0.300`
+- Bumped `Microsoft.NET.Test.Sdk` from `18.3.0` to `18.6.0` (tests)
+- Bumped `coverlet.collector` from `8.0.0` to `10.0.1` (tests)
+
 ## [1.1.1] - 2026-03-10
 
 ### Fixed
 
 #### `Clywell.Core.Cqrs`
+
 - Source generator DLL (`Clywell.Core.Cqrs.Generators.dll`) is now correctly embedded under `analyzers/dotnet/cs/` in the published NuGet package — consumers no longer need a separate `ProjectReference` to the generator project; the `PackageReference` to `Clywell.Core.Cqrs` is sufficient (note: this corrects the incomplete bundling first claimed in `[1.0.1]`)
 - Removed unreachable `<None Pack="true">` item from `Clywell.Core.Cqrs.Generators.csproj` that was made dead by `IsPackable>false`
 
@@ -20,6 +39,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 #### `Clywell.Core.Cqrs`
+
 - `ErrorHandlingBehavior<TRequest, TResult>` — abstract base class for error-handling pipeline behaviors; owns the try/catch plumbing and delegates exception processing to `HandleExceptionAsync`, giving subclasses full control over how exceptions are mapped, logged, or re-thrown
   - Override `ShouldHandle(Exception)` to narrow interception to specific exception types (default: all except `OperationCanceledException`)
   - Override `HandleExceptionAsync(TRequest, Exception, CancellationToken)` to map to a failure result, log, rethrow, or any combination
@@ -30,6 +50,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 #### `Clywell.Core.Cqrs`
+
 - Source generator (`CqrsHandlerRegistrationGenerator`) is no longer published as a separate `Clywell.Core.Cqrs.Generators` NuGet package — it is now bundled directly inside `Clywell.Core.Cqrs` and activated automatically; no separate package install or project reference required
 
 ## [1.0.0] - 2026-02-27
@@ -69,7 +90,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - OpenAPI documentation with Scalar interactive UI at `/scalar/v1`
 - `sample.http` — REST client test file covering both valid requests and validation-error scenarios
 
-[Unreleased]: https://github.com/clywell/clywell-cqrs/compare/v1.1.1...HEAD
+[Unreleased]: https://github.com/clywell/clywell-cqrs/compare/v1.1.2...HEAD
+[1.1.2]: https://github.com/clywell/clywell-cqrs/compare/v1.1.1...v1.1.2
 [1.1.1]: https://github.com/clywell/clywell-cqrs/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/clywell/clywell-cqrs/compare/v1.0.1...v1.1.0
 [1.0.1]: https://github.com/clywell/clywell-cqrs/compare/v1.0.0...v1.0.1
